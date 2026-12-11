@@ -1864,9 +1864,100 @@ display: none;
 
 
 
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style id="mk-theme">
+:root{--ink:#1b2430;--muted:#5b6675;--line:#e3e8ee;--panel:#f6f8fb;--accent:#1f3a5f;--accent2:#c8553d;--soft:#eaf0f7}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:#fff;color:var(--ink);font:17px/1.75 "Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,.mk-bar,.mk-hero,#TOC,table,.caption,.mk-stat,.abstract p.abstract{font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:var(--accent)} a:hover{color:var(--accent2)}
+/* top bar */
+.mk-bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.mk-bar .in{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;gap:22px;align-items:center;font-size:14px}
+.mk-bar .brand{font-weight:700;color:var(--ink);margin-right:auto;text-decoration:none}
+.mk-bar a{text-decoration:none;font-weight:500}
+.mk-bar .btn{border:1px solid var(--accent);border-radius:6px;padding:5px 12px}
+.mk-bar .btn:hover{background:var(--accent);color:#fff}
+/* hero */
+.mk-hero{background:linear-gradient(135deg,#14273f 0%,#1f3a5f 60%,#2e6f9e 100%);color:#fff}
+.mk-hero .in{max-width:1240px;margin:0 auto;padding:64px 24px 56px}
+.mk-kicker{text-transform:uppercase;letter-spacing:.12em;font-size:12.5px;font-weight:600;color:#bcd3ea;margin:0 0 14px}
+.mk-hero h1{font-size:44px;line-height:1.15;font-weight:700;margin:0 0 16px;max-width:880px;color:#fff}
+.mk-hero .meta{color:#d5e2ef;font-size:15px;margin:0}
+.mk-hero .meta b{color:#fff;font-weight:600}
+.mk-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:36px}
+.mk-stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:16px 18px}
+.mk-stat .n{font-size:28px;font-weight:700;line-height:1.2}
+.mk-stat .l{font-size:13.5px;color:#d5e2ef;line-height:1.45;margin-top:4px}
+/* layout */
+.main-container{max-width:1240px!important;margin:0 auto;padding:0 24px!important}
+.mk-wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:56px;padding-top:44px}
+.mk-content{max-width:820px;min-width:0}
+#header{display:none}
+#TOC{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;border:0;padding:0;margin:0;font-size:13.5px;line-height:1.45}
+#TOC:before{content:"Contents";display:block;text-transform:uppercase;letter-spacing:.1em;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:10px}
+#TOC ul{list-style:none;padding-left:0;margin:0} #TOC ul ul{padding-left:12px;margin:2px 0 6px}
+#TOC li{margin:0} #TOC a{display:block;padding:4px 10px;color:var(--muted);border-left:2px solid var(--line);text-decoration:none}
+#TOC a:hover{color:var(--accent)} #TOC a.active{color:var(--accent);border-left-color:var(--accent);font-weight:600;background:var(--soft)}
+#TOC .toc-section-number,.header-section-number{color:var(--accent2);margin-right:6px}
+/* abstract */
+.mk-abstract{background:var(--panel);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:22px 26px;margin:0 0 40px}
+.mk-abstract p.abstract{text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:700;color:var(--accent);margin:0 0 8px}
+.mk-abstract p{margin:0;font-size:16px}
+/* headings */
+.mk-content h1{font-size:30px;font-weight:700;margin:56px 0 18px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink)}
+.mk-content h2{font-size:22px;font-weight:600;margin:38px 0 12px;color:var(--accent)}
+.mk-content h3{font-size:18px;font-weight:600}
+.mk-content p,.mk-content li{max-width:760px}
+/* figures */
+.figure{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:28px 0;box-shadow:0 1px 3px rgba(20,39,63,.05)}
+.figure img{max-width:100%!important;height:auto;display:block;margin:0 auto}
+.caption,p.caption{font-size:13.5px;color:var(--muted);margin:12px 4px 0;line-height:1.5}
+/* tables */
+table{font-size:13.5px!important;border-collapse:collapse!important;margin:24px 0!important;width:100%!important;border:0!important}
+.mk-content table caption{caption-side:top;font-size:13.5px;font-weight:600;color:var(--ink);text-align:left;padding:0 0 8px}
+table thead th{background:var(--accent);color:#fff;font-weight:600;border:0!important;padding:9px 12px!important;vertical-align:bottom}
+table td{padding:7px 12px!important;border-top:1px solid var(--line)!important;border-bottom:0!important}
+table tbody tr:nth-child(even) td{background:var(--panel)}
+.mk-tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:24px 0}
+.mk-tbl table{margin:0!important;width:100%!important;font-size:13.5px!important}
+.mk-content table caption{padding:14px 14px 10px!important}
+/* misc */
+.citation{color:var(--muted)}
+#refs,.references{font-size:14.5px;line-height:1.6}
+.csl-entry{margin-bottom:8px}
+pre,code{font-size:13px}
+.mk-foot{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 40px;font:13.5px/1.6 Inter,sans-serif;color:var(--muted);text-align:center}
+@media (max-width:980px){
+  .mk-wrap{grid-template-columns:1fr;gap:0}
+  #TOC{position:static;max-height:none;background:var(--panel);border-radius:10px;padding:18px!important;margin-bottom:28px}
+  .mk-hero h1{font-size:32px}.mk-hero .in{padding:44px 20px}
+  .mk-bar .hide-s{display:none}
+}
+</style>
 </head>
 
 <body>
+<div class="mk-bar"><div class="in">
+  <a class="brand" href="https://smeymh.github.io">Muskaan Kaur</a>
+  <a class="hide-s" href="https://smeymh.github.io/#projects">&larr; All projects</a>
+  <a class="hide-s" href="#results">Results</a>
+  <a class="btn" href="https://github.com/smeymh/audit-committees-reporting-quality">View code on GitHub</a>
+</div></div>
+<header class="mk-hero"><div class="in">
+  <p class="mk-kicker">ACCT3112 Final Project &middot; Corporate Governance &amp; Audit Analytics</p>
+  <h1>Audit Committees and Financial Reporting Quality</h1>
+  <p class="meta"><b>Chan Yui Tung, Muskaan Kaur, Walia Priyanka K</b> &nbsp;&middot;&nbsp; The University of Hong Kong &nbsp;&middot;&nbsp; December 2026 &nbsp;&middot;&nbsp; Built in R</p>
+  <div class="mk-stats">
+    <div class="mk-stat"><div class="n">12,179</div><div class="l">firm-years of large US companies, FY2006 to 2018</div></div>
+    <div class="mk-stat"><div class="n">6,879</div><div class="l">restatement announcements studied</div></div>
+    <div class="mk-stat"><div class="n">&minus;1.33%</div><div class="l">average three-day stock reaction to a restatement</div></div>
+    <div class="mk-stat"><div class="n">&minus;4%</div><div class="l">smaller abnormal accruals per 1 SD longer committee tenure</div></div>
+  </div>
+</div></header>
+
 
 
 <div class="container-fluid main-container">
@@ -2778,7 +2869,7 @@ the robustness checks.</p>
 <h1>Results</h1>
 <div id="restatements" class="section level2">
 <h2>Restatements</h2>
-<table style="NAborder-bottom: 0; width: auto !important; margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
+<table style="NAborder-bottom: 0;  margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
 <caption style="font-size: initial !important;">
 Logit: probability of a restatement (industry and year fixed effects;
 standard errors clustered by firm)
@@ -2788,16 +2879,16 @@ standard errors clustered by firm)
 <th style="text-align:left;">
 </th>
 <th style="text-align:center;">
-&amp;nbsp;(1)
+(1)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(2)
+(2)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(3)
+(3)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(4)
+(4)
 </th>
 </tr>
 </thead>
@@ -3130,7 +3221,7 @@ effects. Even a one standard deviation (about four years) increase in
 tenure changes the restatement probability by well under one percentage
 point, against a sample rate of 9.7%, so the effects are economically
 small as well as insignificant.</p>
-<table style="NAborder-bottom: 0; width: auto !important; margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
+<table style="NAborder-bottom: 0;  margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
 <caption style="font-size: initial !important;">
 Testing non-linearity in audit committee tenure (restatement logit)
 </caption>
@@ -3139,7 +3230,7 @@ Testing non-linearity in audit committee tenure (restatement logit)
 <th style="text-align:left;">
 </th>
 <th style="text-align:center;">
-&amp;nbsp;Baseline (3)
+Baseline (3)
 </th>
 <th style="text-align:center;">
 With tenure squared
@@ -3316,7 +3407,7 @@ insignificant, so we find no evidence of non-linearity.</p>
 </div>
 <div id="internal-control-weaknesses" class="section level2">
 <h2>Internal control weaknesses</h2>
-<table style="NAborder-bottom: 0; width: auto !important; margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
+<table style="NAborder-bottom: 0;  margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
 <caption style="font-size: initial !important;">
 Logit: probability of an internal control weakness
 </caption>
@@ -3325,16 +3416,16 @@ Logit: probability of an internal control weakness
 <th style="text-align:left;">
 </th>
 <th style="text-align:center;">
-&amp;nbsp;(1)
+(1)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(2)
+(2)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(3)
+(3)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(4)
+(4)
 </th>
 </tr>
 </thead>
@@ -3582,7 +3673,7 @@ sign opposite to H2.</p>
 </div>
 <div id="earnings-management" class="section level2">
 <h2>Earnings management</h2>
-<table style="NAborder-bottom: 0; width: auto !important; margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
+<table style="NAborder-bottom: 0;  margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
 <caption style="font-size: initial !important;">
 OLS: absolute discretionary accruals
 </caption>
@@ -3591,16 +3682,16 @@ OLS: absolute discretionary accruals
 <th style="text-align:left;">
 </th>
 <th style="text-align:center;">
-&amp;nbsp;(1)
+(1)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(2)
+(2)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(3)
+(3)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(4)
+(4)
 </th>
 </tr>
 </thead>
@@ -4004,7 +4095,7 @@ strong audit committees (ISS subsample).
 negative reaction (-0.83% versus -0.40%). The direction fits H4, but the
 difference is not significant (p = 0.37) with 487 and 661 observations,
 and the path plot is noisy.</p>
-<table style="NAborder-bottom: 0; width: auto !important; margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
+<table style="NAborder-bottom: 0;  margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
 <caption style="font-size: initial !important;">
 Cross-sectional regression of CAR[-1,+1] on audit committee
 characteristics
@@ -4169,7 +4260,7 @@ verified). In a linear probability model with firm fixed effects, which
 uses only within-firm changes in committee characteristics, the
 coefficient on independence is 0.074 (standard error 0.071), which is
 not statistically distinguishable from zero.</p>
-<table style="NAborder-bottom: 0; width: auto !important; margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
+<table style="NAborder-bottom: 0;  margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
 <caption style="font-size: initial !important;">
 Alternative discretionary accrual measures
 </caption>
@@ -4890,7 +4981,7 @@ tidyverse
 </div>
 <div id="a.3-full-regression-results" class="section level2 unnumbered">
 <h2 class="unnumbered">A.3 Full regression results</h2>
-<table style="NAborder-bottom: 0; width: auto !important; margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
+<table style="NAborder-bottom: 0;  margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
 <caption style="font-size: initial !important;">
 Full results: restatement logit
 </caption>
@@ -4899,16 +4990,16 @@ Full results: restatement logit
 <th style="text-align:left;">
 </th>
 <th style="text-align:center;">
-&amp;nbsp;(1)
+(1)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(2)
+(2)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(3)
+(3)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(4)
+(4)
 </th>
 </tr>
 </thead>
@@ -5338,7 +5429,7 @@ X
 </tr>
 </tfoot>
 </table>
-<table style="NAborder-bottom: 0; width: auto !important; margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
+<table style="NAborder-bottom: 0;  margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
 <caption style="font-size: initial !important;">
 Full results: internal control weakness logit
 </caption>
@@ -5347,16 +5438,16 @@ Full results: internal control weakness logit
 <th style="text-align:left;">
 </th>
 <th style="text-align:center;">
-&amp;nbsp;(1)
+(1)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(2)
+(2)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(3)
+(3)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(4)
+(4)
 </th>
 </tr>
 </thead>
@@ -5786,7 +5877,7 @@ X
 </tr>
 </tfoot>
 </table>
-<table style="NAborder-bottom: 0; width: auto !important; margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
+<table style="NAborder-bottom: 0;  margin-left: auto; margin-right: auto; font-size: 8px; margin-left: auto; margin-right: auto;" class="table table">
 <caption style="font-size: initial !important;">
 Full results: absolute discretionary accruals (OLS)
 </caption>
@@ -5795,16 +5886,16 @@ Full results: absolute discretionary accruals (OLS)
 <th style="text-align:left;">
 </th>
 <th style="text-align:center;">
-&amp;nbsp;(1)
+(1)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(2)
+(2)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(3)
+(3)
 </th>
 <th style="text-align:center;">
-&amp;nbsp;&amp;nbsp;(4)
+(4)
 </th>
 </tr>
 </thead>
@@ -6282,5 +6373,32 @@ $(document).ready(function () {
   })();
 </script>
 
+
+<script id="mk-js">
+document.addEventListener("DOMContentLoaded",function(){
+  var mc=document.querySelector(".main-container"),toc=document.getElementById("TOC"),hdr=document.getElementById("header");
+  if(!mc)return;
+  var wrap=document.createElement("div");wrap.className="mk-wrap";
+  var content=document.createElement("div");content.className="mk-content";
+  var abs=hdr&&hdr.querySelector("div.abstract");
+  if(abs){abs.classList.add("mk-abstract");content.appendChild(abs);}
+  Array.from(mc.childNodes).forEach(function(n){if(n!==toc&&n!==hdr)content.appendChild(n);});
+  if(toc)wrap.appendChild(toc);
+  wrap.appendChild(content);mc.appendChild(wrap);
+  var f=document.createElement("div");f.className="mk-foot";
+  f.innerHTML='Data from WRDS (ISS, Audit Analytics, Compustat, CRSP) under university licence; no data is included in the repository. &middot; <a href="https://smeymh.github.io">smeymh.github.io</a>';
+  content.appendChild(f);
+  content.querySelectorAll("table").forEach(function(t){
+    if(t.parentElement.classList.contains("mk-tbl"))return;
+    var w=document.createElement("div");w.className="mk-tbl";t.parentNode.insertBefore(w,t);w.appendChild(t);});
+  if(toc){
+    var links=Array.from(toc.querySelectorAll("a"));
+    var secs=links.map(function(a){return document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));});
+    function spy(){var y=window.scrollY+110,cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
+      links.forEach(function(a,i){a.classList.toggle("active",i===cur);});}
+    window.addEventListener("scroll",spy,{passive:true});spy();
+  }
+});
+</script>
 </body>
 </html>

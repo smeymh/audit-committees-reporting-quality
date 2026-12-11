@@ -3,7 +3,7 @@
 ACCT3112 (Accounting Data Management and Analytics) final group project, The University of Hong Kong, 2026.
 Authors: Chan Yui Tung, Muskaan Kaur, Walia Priyanka K.
 
-**Live report:** https://smeymh.github.io/audit-committees-reporting-qualit/
+**Live report:** https://smeymh.github.io/audit-committees-reporting-quality/
 
 ## Question
 Do audit committee characteristics (independence, tenure, busy members with several board seats, and gender) relate to financial reporting quality? And does the market react differently to restatements depending on who sits on the committee?
